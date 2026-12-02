@@ -10,15 +10,12 @@ pattern.forEach((c1, i) => {
 });
 const line = data();
 const dist = (line) =>
-    ('r' + line).split('').reduce((a, c, i, arr) => {
-        if (i === 0) return a;
-        return a + D[arr[i - 1]][c];
-    }, 0);
+    line.split('').reduce((a, c, i, arr) => a + D[arr[i - 1] ?? 'r'][c], 0);
 console.log('A', dist(line));
 
 const W = Object.fromEntries(
     [...new Set(line.split(''))]
-        .sort((a, b) => D['r'][b] - D['r'][a])
+        .sort((a, b) => D.r[b] - D.r[a])
         .map((a, i, arr) => [a, arr.length - i])
 );
 console.log(
