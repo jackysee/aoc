@@ -6,17 +6,13 @@ data()
         F[id] = F[id] ?? 0;
         F[id] += 1;
     });
-const E = Object.entries(F);
+const E = Object.entries(F).sort((a, b) => b[1] - a[1]);
 
 console.log(
     'A',
-    E.sort((a, b) => b[1] - a[1])
-        .slice(0, 3)
-        .reduce((a, c) => a * +c[0], 1)
+    E.slice(0, 3).reduce((a, c) => a * +c[0], 1)
 );
 console.log(
     'B',
-    E.sort((a, b) => a[1] - b[1])
-        .slice(0, 3)
-        .reduce((a, c) => a * +c[0], 1)
+    E.slice(-3).reduce((a, c) => a * +c[0], 1)
 );
