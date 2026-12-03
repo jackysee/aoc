@@ -11,13 +11,12 @@ const M = data()
         })
     );
 
-const countSquare = (r, c, rotate = false) => {
+const countSquare = (r, c, rotate) => {
     const compare = rotate
         ? ([pr, pc]) => pr >= r && pc > c
         : ([pr, pc]) => pr == r && pc > c;
     return P.filter(compare).filter(([pr, pc]) => {
-        const dr = pr - r;
-        const dc = pc - c;
+        const [dr, dc] = [pr - r, pc - c];
         const [r3, c3] = [pr + dc, pc - dr];
         const [r4, c4] = [r3 - dr, c3 - dc];
         return M[r3]?.[c3] === '#' && M[r4]?.[c4] === '#';
