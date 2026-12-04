@@ -34,19 +34,18 @@ console.log(
 );
 console.log('B', findIns(lines.join('')).length);
 
-console.log('----my modoulus----');
+console.log('----by modoulus----');
 const findN = (input) => {
     for (let i = 1; i < input.length; i++) {
         const chunks = input.match(new RegExp(`.{1,${i}}`, 'gs')) || [];
         const indexes = Array.from({ length: i }, (_, i) => i);
         if (
-            indexes.every((i) => {
-                return (
+            indexes.every(
+                (i) =>
                     new Set(
                         chunks.map((c) => c[i]).filter((c) => c && c !== '?')
                     ).size <= 1
-                );
-            })
+            )
         ) {
             return i;
         }
