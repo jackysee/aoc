@@ -21,36 +21,21 @@ const press = (input, ...ops) => {
     ops.forEach((o) => (input = doOp(input, o)));
     return input;
 };
+const sum = (S) => [...S].reduce((a, c) => a + +c, 0);
 
-const A = new Set();
-ops.forEach((o1) => {
-    A.add(+press('0', o1));
-    ops.forEach((o2) => {
-        A.add(+press('0', o1, o2));
-        ops.forEach((o3) => {
-            // console.log(o1, o2, o3);
-            A.add(+press('0', o1, o2, o3));
-        });
-    });
-});
-console.log(
-    'A',
-    [...A].reduce((a, c) => a + c, 0)
-);
-
-const B = new Set(['0']);
+const S = new Set(['0']);
+let i = 0;
 while (true) {
-    const size = B.size;
-    const ss = [...B];
+    const size = S.size;
+    const ss = [...S];
     ops.forEach((o) => {
         ss.forEach((s) => {
             const out = press(s, o);
-            if (out.length <= 4) B.add(out);
+            if (out.length <= 4) S.add(out);
         });
     });
-    if (size === B.size) break;
+    if (i === 2) console.log('A', sum(S));
+    if (size === S.size) break;
+    i++;
 }
-console.log(
-    'B',
-    [...B].reduce((a, c) => a + +c, 0)
-);
+console.log('B', sum(S));
