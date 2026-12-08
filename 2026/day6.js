@@ -80,7 +80,6 @@ const pt1s = getPossibleXYs('1');
 const pt2s = getPossibleXYs('2');
 const pt3s = getPossibleXYs('3');
 const pt2026s = getPossibleXYs('2026');
-
 const POS = { 1: [47, 30], 2: [29, 59], 3: [56, 35] };
 
 pt1s.forEach((pt, idx) => {
