@@ -1,0 +1,29 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:dtk-z3-solver-deno-v2@0.1.4": "0.1.4",
+    "npm:dtk-z3-solver-deno-v2@~0.1.4": "0.1.4"
+  },
+  "npm": {
+    "async-mutex@0.3.2": {
+      "integrity": "sha512-HuTK7E7MT7jZEh1P9GtRW9+aTWiDWWi9InbZ5hjxrnRa39KS4BW04+xLBhYNS2aXhHUIKZSw3gj4Pn1pj+qGAA==",
+      "dependencies": [
+        "tslib"
+      ]
+    },
+    "dtk-z3-solver-deno-v2@0.1.4": {
+      "integrity": "sha512-k5ZefjoIDD7+BWKV2gh0RdQ3yp/SylRbaY6yyLE5/2g1eprq3tOdaP+FrYgjpu/B+M/xsYYFICU9kj0FF6gN3g==",
+      "dependencies": [
+        "async-mutex"
+      ]
+    },
+    "tslib@2.8.1": {
+      "integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="
+    }
+  },
+  "workspace": {
+    "dependencies": [
+      "npm:dtk-z3-solver-deno-v2@~0.1.4"
+    ]
+  }
+}
