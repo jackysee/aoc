@@ -55,16 +55,6 @@ for (const n of inners) {
     }
 }
 
-const POS = {
-    1: [47, 30],
-    2: [29, 59],
-    3: [56, 35]
-};
-
-const pt1_ds = getDs('1');
-const pt2_ds = getDs('2');
-const pt3_ds = getDs('3');
-
 const getXYs = (ds) => {
     const [d00, ...rest] = ds;
     const oppIndex = rest.findIndex((d) => d00 + d === 2 * len);
@@ -84,10 +74,14 @@ const getCornersCombo = (ds) => {
     ];
 };
 
-const pt1s = getCornersCombo(pt1_ds).flatMap(getXYs);
-const pt2s = getCornersCombo(pt2_ds).flatMap(getXYs);
-const pt3s = getCornersCombo(pt3_ds).flatMap(getXYs);
-const pt2026s = getCornersCombo(getDs('2026')).flatMap(getXYs);
+const getPossibleXYs = (id) => getCornersCombo(getDs(id)).flatMap(getXYs);
+
+const pt1s = getPossibleXYs('1');
+const pt2s = getPossibleXYs('2');
+const pt3s = getPossibleXYs('3');
+const pt2026s = getPossibleXYs('2026');
+
+const POS = { 1: [47, 30], 2: [29, 59], 3: [56, 35] };
 
 pt1s.forEach((pt, idx) => {
     const [dx, dy] = [POS[1][0] - pt[0], POS[1][1] - pt[1]];
