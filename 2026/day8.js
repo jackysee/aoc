@@ -5,25 +5,28 @@ const seed = lines[0].split(' ')[1];
 const start = +lines[1].match(/\d+/)[0];
 const len = +lines[2].match(/\d+/)[0];
 
-console.log({ seed, start, len });
-
-const extend = (s, n) => {
-    return s + [...s.slice(n, n + n + 1)].reverse().join('');
-};
-
-console.log(extend('abcdea', 1));
-const findPwd = (seed, start, len) => {
-    const minLen = start + len + 1;
-    let i = 0;
-    let pwd = seed;
-    while (pwd.length < minLen) {
-        pwd = extend(pwd, i);
-        i++;
+const findStep = (seed, pos) => {
+    let step = 0;
+    let len = seed.length;
+    while (len < pos) {
+        step += 1;
+        len += step;
     }
-    return pwd.slice(start - 1, start - 1 + len);
+    return step + len - pos;
 };
 
-console.log(findPwd('abcde', 60, 8));
-console.log(findPwd(seed, start, len));
+const findChar = (seed, pos) => {
+    if (pos <= seed.length) return seed[pos - 1];
+    return findChar(seed, findStep(seed, pos));
+};
 
-// const newStart = 100000000000000;
+const findPassword = (seed, start, len) => {
+    let s = '';
+    for (let i = start; i < start + len; i++) {
+        s += findChar(seed, i);
+    }
+    return s;
+};
+
+console.log('A', findPassword(seed, start, len));
+console.log('B', findPassword(seed, start + 100000000000000, len));
