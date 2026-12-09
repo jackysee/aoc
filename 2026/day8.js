@@ -5,19 +5,16 @@ const seed = lines[0].split(' ')[1];
 const start = +lines[1].match(/\d+/)[0];
 const len = +lines[2].match(/\d+/)[0];
 
-const findStep = (seed, pos) => {
+const findChar = (seed, pos) => {
     let step = 0;
     let len = seed.length;
     while (len < pos) {
         step += 1;
         len += step;
     }
-    return step + len - pos;
-};
-
-const findChar = (seed, pos) => {
-    if (pos <= seed.length) return seed[pos - 1];
-    return findChar(seed, findStep(seed, pos));
+    const newPos = step + len - pos;
+    if (newPos <= seed.length) return seed[newPos - 1];
+    return findChar(seed, newPos);
 };
 
 const findPassword = (seed, start, len) => {
