@@ -4,16 +4,31 @@ import data from './day9_input.js';
 const M = data()
     .split('\n')
     .map((l) => [...l]);
-console.log(M);
 
+const U = '.F7|';
+const D = '.LJ|';
+const L = '.FL-';
+const R = '.7J-';
 const C = {
-    up: ['|', '7', 'F'],
-    down: ['|', 'J', 'L'],
-    left: ['F', '-', 'L'],
-    right: ['7', '-', 'J']
+    '|': { U, D, L: '.#7J|', R: '.#FL|' },
+    '-': { L, R, U: '.#LJ-', D: '.#F7-' },
+    7: { L, D, U: '.#LJ-', R: '.#FL|' },
+    F: { D, R, U: '.#LJ-', L: '.#7J|' },
+    J: { U, L, R: '.#FL|', D: '.#F7-' },
+    L: { U, R, L: '.#7J|', D: '.#F7-' }
 };
-const isEmpty = (...tiles) => {
-    return tiles.every((t) => t === '#' || t === undefined);
+
+const possibleTiles = (M, r, c) => {
+    const U = M[r - 1]?.[c] ?? '#';
+    const D = M[r + 1]?.[c] ?? '#';
+    const L = M[r][c - 1] ?? '#';
+    const R = M[r][c + 1] ?? '#';
+    const ns = { U, D, L, R };
+    return Object.entries(C).filter(([_T, cond]) => {
+        return Object.entries(cond).every(([d, tiles]) => {
+            return tiles.includes(ns[d]);
+        });
+    });
 };
 
 const deduce = (_M) => {
@@ -22,48 +37,34 @@ const deduce = (_M) => {
     M.forEach((row, r) => {
         row.forEach((p, c) => {
             if (p !== '.') return;
-            const up = C.up.includes(M[r - 1]?.[c]);
-            const down = C.down.includes(M[r + 1]?.[c]);
-            const left = C.left.includes(M[r][c - 1]);
-            const right = C.right.includes(M[r][c + 1]);
-            if (isEmpty(up, down)) M[r][c] = '-';
-            if (isEmpty(up, left)) M[r][c] = 'F';
-            if (isEmpty(up, right)) M[r][c] = '7';
-            if (isEmpty(left, right)) M[r][c] = '|';
-            if (isEmpty(down, left)) M[r][c] = 'L';
-            if (isEmpty(down, right)) M[r][c] = 'J';
-            if (up && down) M[r][c] = '|';
-            if (up && left) M[r][c] = 'J';
-            if (up && right) M[r][c] = 'L';
-            if (left && right) M[r][c] = '-';
-            if (left && down) M[r][c] = 'F';
-            if (right && down) M[r][c] = '7';
-            if (p !== M[r][c]) count++;
+            const tiles = possibleTiles(M, r, c);
+            if (tiles.length === 1) {
+                M[r][c] = tiles[0][0];
+                count++;
+            }
         });
     });
-    return [M, count];
+    if (count === 0) return M;
+    return deduce(M);
 };
 
-let NM = M.map((row) => [...row]);
-while (true) {
-    const [_M, c] = deduce(NM);
-    if (c === 0) break;
-    NM = _M;
-}
+// console.log(NM.map((l) => l.join('')).join('\n'));
 // console.log(NM);
+// const test = `F-7
+// |#|
+// L-Jr`
+//     .split('\n')
+//     .map((l) => [...l]);
 
-const T = {
-    '|': 2,
-    '-': 3,
-    F: 5,
-    7: 7,
-    L: 11,
-    J: 13
-};
-let sum = 0;
-NM.forEach((row, r) => {
-    row.forEach((p, c) => {
-        if (T[p]) sum += (1 + r + c * 1000) * T[p];
+const calTime = (NM) => {
+    const T = { '|': 2, '-': 3, F: 5, 7: 7, L: 11, J: 13 };
+    let sum = 0;
+    NM.forEach((row, r) => {
+        row.forEach((p, c) => {
+            if (T[p]) sum += (1 + r + c * 1000) * T[p];
+        });
     });
-});
-console.log(sum);
+    return sum;
+};
+// console.log(calTime(test));
+console.log('A', calTime(deduce(M)));
